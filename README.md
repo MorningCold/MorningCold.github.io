@@ -1,2 +1,2 @@
 # MorningCold.github.io
-闲的无聊
+熬夜大王
