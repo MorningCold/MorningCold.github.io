@@ -3,108 +3,133 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>我的个人主页</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+    
+    <title>Math Researcher Profile</title>
     <style>
-        /* --- 基础样式 --- */
+        /* --- 全局设置 --- */
         body, html {
             height: 100%;
             margin: 0;
             padding: 0;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-            overflow: hidden; /* 防止滚动条出现 */
-            background-color: #23153c; /*备用背景色*/
+            font-family: 'Montserrat', sans-serif;
+            overflow: hidden;
+            /* 改动1：增加径向渐变背景，不再是死黑，解决空洞感 */
+            background: radial-gradient(circle at center, #1a2a4a 0%, #02020c 100%);
         }
 
-        /* --- Vanta.js 背景容器 --- */
         #vanta-bg {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            z-index: -1; /* 确保背景在最底层 */
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
         }
 
-        /* --- 内容中心区域（毛玻璃卡片） --- */
+        /* --- 核心卡片 --- */
         .content-container {
-            position: absolute;
+            position: relative;
+            z-index: 10;
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
             text-align: center;
-            color: white;
+            color: #fff;
             
-            /* 毛玻璃效果关键代码 */
-            background: rgba(255, 255, 255, 0.1); /* 半透明白色背景 */
-            backdrop-filter: blur(12px); /* 背景模糊 */
-            -webkit-backdrop-filter: blur(12px); /* 兼容 Safari */
+            background: rgba(5, 15, 35, 0.4); /* 稍微加深一点 */
+            backdrop-filter: blur(10px); 
+            -webkit-backdrop-filter: blur(10px);
             border-radius: 20px;
-            padding: 50px 80px;
-            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
-            border: 1px solid rgba(255, 255, 255, 0.18);
+            padding: 4rem 3rem;
+            border: 1px solid rgba(100, 200, 255, 0.15);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); /* 加重阴影，更有悬浮感 */
             
-            max-width: 80%;
+            width: auto;
+            max-width: 650px;
         }
 
-        /* --- 头像样式 (可选) --- */
-        .avatar {
-            width: 120px;
-            height: 120px;
+        /* --- 头像 (改用img标签模式) --- */
+        .avatar-img {
+            width: 140px; 
+            height: 140px;
             border-radius: 50%;
-            border: 4px solid rgba(255,255,255,0.3);
-            margin-bottom: 20px;
-            object-fit: cover; /* 防止图片变形 */
-            /* 如果你没有图片，暂时用一个灰色圆圈代替 */
-            background-color: #ddd; 
+            object-fit: cover; /* 保证图片不变形 */
+            border: 3px solid rgba(100, 220, 255, 0.5);
+            margin: 0 auto 1.5rem auto;
+            display: block;
+            box-shadow: 0 0 30px rgba(0, 150, 255, 0.2);
+            transition: transform 1.75s ease;/* 转圈的转速，与下面这个hover是联动的 */
+        }
+        .avatar-img:hover {
+            transform: rotate(360deg); /* 鼠标放上去转个圈，增加趣味性 */
         }
 
-        h1 {
+        h1.name {
             font-size: 3em;
-            margin: 0.2em 0;
+            margin: 0.3em 0;
             font-weight: 700;
-            letter-spacing: 2px;
+            background: linear-gradient(to right, #ffffff, #80d0ff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
 
-        /* --- 打字机文字的样式 --- */
-        .typed-text {
-            font-size: 1.5em;
-            color: #00d2ff; /* 青蓝色高亮 */
-            font-weight: bold;
+        .description-box {
+            font-family: 'Fira Code', monospace;
+            font-size: 1.1em;
+            min-height: 1.4em;
+            margin-bottom: 2.5rem;
+            color: #b0dfff;
         }
+        .typed-text { color: #5fffff; font-weight: 500; }
 
-        /* --- 社交链接按钮区域 --- */
-        .social-links {
-            margin-top: 40px;
+        .research-tags {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 2.5rem;
+        }
+        .tag {
+            font-family: 'Fira Code', monospace;
+            font-size: 0.85rem;
+            color: #a0e0ff;
+            background: rgba(0, 100, 255, 0.15);
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 1px solid rgba(100, 220, 255, 0.3);
+            transition: all 0.3s ease;
+        }
+        .tag:hover {
+            background: rgba(100, 220, 255, 0.3);
+            transform: scale(1.05);
         }
 
         .social-btn {
-            text-decoration: none;
-            color: white;
-            border: 2px solid white;
-            padding: 10px 25px;
-            border-radius: 30px;
-            margin: 0 10px;
-            transition: all 0.3s ease;
             display: inline-block;
+            padding: 10px 24px;
+            margin: 0 8px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+        .social-btn:hover {
+            background: white; color: #0a1a3a; box-shadow: 0 0 20px rgba(255,255,255,0.4);
         }
 
-        .social-btn:hover {
-            background-color: white;
-            color: #23153c; /* 鼠标悬停时的文字颜色 */
-            transform: translateY(-3px); /* 微微上浮效果 */
+        /* --- 改动3：新增底部版权栏 --- */
+        .footer {
+            position: absolute;
+            bottom: 20px;
+            width: 100%;
+            text-align: center;
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 0.8rem;
+            font-family: 'Fira Code', monospace;
+            z-index: 10;
         }
-        
-        /* 针对手机屏幕的简单适配 */
+
         @media (max-width: 768px) {
-             .content-container {
-                 padding: 30px 40px;
-                 width: 85%;
-             }
-             h1 { font-size: 2em; }
-             .typed-text { font-size: 1.2em; }
-             .social-btn {
-                 display: block;
-                 margin: 10px auto;
-                 width: 120px;
-             }
+            .content-container { width: 85%; padding: 2.5rem 1.5rem; }
+            h1.name { font-size: 2.2em; }
         }
     </style>
 </head>
@@ -113,59 +138,70 @@
     <div id="vanta-bg"></div>
 
     <div class="content-container">
-        <img src="./pic/tx.jpg" alt="Avatar" class="avatar">
+        
+        <img src="./pic/tx.jpg" alt="很随意的一个头像啦~" class="avatar-img">
+        
+        <h1 class="name">Mr.Xing</h1>
 
-        <h1>你好, 我是 <span style="color:#fff">Mr.Xing</span></h1>
+        <div class="description-box">
+            <span class="typed-text"></span>
+        </div>
 
-        <p>我是一个 <span class="typed-text"></span></p>
+        <div class="research-tags">
+            <span class="tag">运筹优化</span>
+            <span class="tag">数据科学</span>
+            <span class="tag">强化学习</span>
+        </div>
 
-        <div class="social-links">
-            <a href="https://github.com/MorningCold" target="_blank" class="social-btn">GitHub</a>
-            <a href="mailto:1787991880@qq.com" class="social-btn">Email</a>
-             </div>
+        <div>
+            <a href="https://scholar.google.com/" class="social-btn">Google Scholar</a>
+            <a href="https://github.com/MorningCold" class="social-btn">GitHub</a>
+            <a href="mailto:xingjichen.sdu@gmail.com" class="social-btn">Email</a>
+        </div>
     </div>
 
+    <div class="footer">
+        &copy; 2026 Math Researcher. All Logic Reserved.
+    </div>
 
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.net.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
     <script src="https://unpkg.com/typed.js@2.1.0/dist/typed.umd.js"></script>
 
-
     <script>
-        /* --- 配置 Vanta 背景特效 --- */
-        VANTA.NET({
-          el: "#vanta-bg",
-          mouseControls: true,
-          touchControls: true,
-          gyroControls: false,
-          minHeight: 200.00,
-          minWidth: 200.00,
-          scale: 1.00,
-          scaleMobile: 1.00,
-          color: 0x3f79ff,   // 连接线的颜色 (青蓝色)
-          backgroundColor: 0x23153c, // 背景深色
-          points: 12.00,    // 点的数量
-          maxDistance: 22.00, // 连线的最大距离
-          spacing: 16.00    // 点的间距
-        })
-
-        /* --- 步骤 4: 配置打字机文字 --- */
-        var typed = new Typed('.typed-text', {
-            // 在这里修改你想展示的描述，用逗号隔开
-            strings: [
-                "前端开发者。", 
-                "开源爱好者。", 
-                "正在学习新技术的学生。", 
-                "喜欢折腾的极客。"
-            ],
-            typeSpeed: 60,  // 打字速度
-            backSpeed: 30,  // 回退速度
-            backDelay: 1500, // 打完一句话停留的时间
-            loop: true,      // 是否循环
-            showCursor: true, // 显示光标
-            cursorChar: '|',  // 光标样式
+        window.addEventListener('load', function() {
+            VANTA.GLOBE({
+                el: "#vanta-bg",
+                mouseControls: true,
+                touchControls: true,
+                gyroControls: false,
+                minHeight: 200.00,
+                minWidth: 200.00,
+                scale: 1.00,
+                scaleMobile: 1.00,
+                
+                // 改动2：特效参数微调
+                color: 0x3fffff,      
+                color2: 0x2a4ba8,     
+                backgroundColor: 0x02020c, // 这里保持黑，让CSS去控制渐变
+                size: 1.6,            // 【关键】放大了地球 (原来是1.2)
+                spacing: 15.00        // 点稍微密一点
+            })
+            
+            new Typed('.typed-text', {
+                strings: [
+                    "探寻数字背后的规律。",
+                    "数学系研究生 / 数据爱好者。",
+                    "用严谨的逻辑构建世界。",
+                ],
+                typeSpeed: 40,
+                backSpeed: 25,
+                backDelay: 2500,
+                loop: true,
+                showCursor: true,
+                cursorChar: '|',
+            });
         });
     </script>
-
 </body>
 </html>
