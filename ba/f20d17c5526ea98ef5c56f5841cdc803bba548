@@ -1,0 +1,14 @@
+index.html
+  h_183ffc3dd0c05b 159
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "baf20d17c5526ea98ef5c56f5841cdc803bba548",
+  "prompts": {},
+  "humans": {
+    "h_183ffc3dd0c05b": {
+      "author": "Mr.Xing <xingjichen.sdu@gmail.com>"
+    }
+  }
+}
